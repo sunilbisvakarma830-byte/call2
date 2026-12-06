@@ -130,7 +130,7 @@ function listenFirebase(){
   db.ref('rooms/'+ROOM+'/signal').on('child_added', async snap=>{
     let key=snap.key; if(seenSignal[key]) return; seenSignal[key]=true;
     let s=snap.val(); if(!s) return; if(s.fromId===myId) return;
-    if(s.time && s.time < Date.now() - 60000) return;
+    // TIME FILTER HATA DIYA - dono phone ka time alag hota hai, isliye Answer fek diya ja raha tha
     if(s.type==='offer'){
       if(pc){ dbg('Offer ignore - pehle se call me hu'); return; }
       pendingOffer=s; document.getElementById('incomingText').innerText='📞 '+s.from+' ka '+(s.callType==='video'?'Video':'Audio')+' Call aa raha hai'; document.getElementById('incomingBox').classList.add('show'); playRing();
@@ -183,8 +183,7 @@ function updateCallUI(type){ let isAudio = type==='audio'; document.getElementBy
 function swapVideo(){ swapped=!swapped; document.getElementById('videoWrap').classList.toggle('swapped',swapped); updateVideoLabels(); }
 async function startCall(type){
   if(pc){ endCall(true); await new Promise(r=>setTimeout(r,500)); }
-  db.ref('rooms/'+ROOM+'/signal').remove();
-  await new Promise(r=>setTimeout(r,500));
+  // signal.remove() HATA DIYA - ye ICE ko mita deta tha
   callType=type; isCaller=true; swapped=false; pendingIce=[]; document.getElementById('videoWrap').classList.remove('swapped'); document.getElementById('callBox').classList.add('show'); document.getElementById('callTitle').innerText=(type==='video'?'Video Call - ':'Audio Call - ')+(currentUser?currentUser.name:''); document.getElementById('callStatus').innerText='Calling... Ring baj rahi hai...'; dbg('Call start - Camera maang raha hu...'); playRing(); updateBgBar(); updateVideoLabels(); updateCallUI(type);
   try{ stream=await navigator.mediaDevices.getUserMedia({video:type==='video',audio:AUDIO_OPTS}); if(type==='video') document.getElementById('callVideo').srcObject=stream; dbg('Camera mil gaya, Offer bhej raha hu...'); createPC(type); stream.getTracks().forEach(t=>pc.addTrack(t,stream)); let offer=await pc.createOffer(); await pc.setLocalDescription(offer); db.ref('rooms/'+ROOM+'/signal').push({type:'offer', offer:offer, callType:type, from:myName, fromId:myId, time:Date.now()}); }catch(e){ dbg('Camera Error: '+e.message); alert('Camera / Mic Allow karo.'); stopRing(); }
 }
