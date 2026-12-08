@@ -3,103 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S ❤️ A - Voice & Video Call</title>
+<title>S ❤️ A - v11 Auto Call</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#0f0f1a;color:white;text-align:center;padding:12px}
 h2{color:#ff5e8a;margin:8px 0 2px}
-p{color:#aaa;font-size:13px;margin:0 0 12px}
 .box{background:#1e1e30;padding:14px;border-radius:14px;max-width:480px;margin:0 auto}
-input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#111;color:white;font-size:16px;outline:none}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#111;color:white;font-size:16px}
 button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
 .green{background:#25D366;color:white}
 .blue{background:#2196F3;color:white}
 .red{background:#ff3b30;color:white}
 .gray{background:#444;color:white}
+.yellow{background:#ffcc00;color:black}
 .videos{display:flex;gap:10px;margin-top:12px}
 video{width:50%;aspect-ratio:3/4;object-fit:cover;background:black;border-radius:12px;border:2px solid #333}
-#status{background:#111;padding:10px;border-radius:10px;margin-top:10px;font-size:14px;color:#ffcc00;min-height:40px}
-#incoming{display:none;background:#ffcc00;color:black;padding:12px;border-radius:12px;margin-top:10px}
-#incoming button{background:#25D366;color:white;margin-top:8px}
+#status{background:#111;padding:12px;border-radius:10px;margin-top:10px;font-size:14px;color:#ffcc00;min-height:45px}
 </style>
 </head>
 <body>
-
-<h2>S ❤️ A - Call</h2>
-<p>Naya Taja Code - v10</p>
-
+<h2>S ❤️ A - v11</h2>
+<p style="color:#aaa;font-size:13px">Auto Uthao Wala - Ab Uthao dabana nahi padega</p>
 <div class="box">
-  <input id="myName" placeholder="Apna Naam likho - jaise sunil">
-  <input id="friendName" placeholder="Samne wale ka naam - jaise anjali">
-  <button class="gray" onclick="startMyCamera()">1. Pehle Camera / Mic ON Karo</button>
+  <input id="myName" placeholder="Apna Naam - jaise sunil1">
+  <input id="friendName" placeholder="Samne wale ka naam - jaise anjali1">
+  <button class="gray" onclick="startMyCamera()">1. Camera / Mic ON Karo</button>
   <div id="status">Pehle apna naam likh kar Camera ON karo</div>
-
-  <button class="blue" onclick="makeCall('video')">📹 Video Call Lagao</button>
+  <button class="blue" onclick="makeCall('video')">📹 Video Call Lagao (Sirf Ek Jan Lagayega)</button>
   <button class="green" onclick="makeCall('audio')">📞 Voice Call Lagao</button>
+  <button class="yellow" onclick="forcePlay()">▶️ Video / Awaj Nahi Aa Raha? Yaha Dabao</button>
   <button class="red" onclick="endCall()">❌ Call Kaat Do</button>
-
-  <div id="incoming">
-    <b id="incomingText">Call aa raha hai...</b>
-    <button onclick="answerCall()">✅ Uthao</button>
-  </div>
-
   <div class="videos">
-    <video id="myVideo" autoplay muted playsinline></video>
-    <video id="friendVideo" autoplay playsinline></video>
+    <video id="myVideo" autoplay muted playsinline onclick="this.play()"></video>
+    <video id="friendVideo" autoplay playsinline onclick="this.play()"></video>
   </div>
-  <p style="margin-top:6px">Left = Tum &nbsp; | &nbsp; Right = Samne Wala</p>
+  <p style="color:#aaa;font-size:12px">Left = Tum | Right = Samne Wala<br>Right wale pe video na aaye to uspe ek baar ungli se daba do</p>
 </div>
-
 <script>
-let peer, localStream, currentCall, pendingCall, callType = 'video';
+let peer, localStream, currentCall;
+function log(t){ document.getElementById('status').innerText = t; }
 
 async function startMyCamera(){
   let my = document.getElementById('myName').value.trim().toLowerCase();
-  if(!my){ alert('Apna naam pehle likho bhai'); return; }
-  document.getElementById('status').innerText = 'Camera maang raha hu, Allow daba do...';
+  if(!my){ alert('Apna naam likho'); return; }
+  log('Camera maang raha hu, Allow dabao...');
   try{
     localStream = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
     document.getElementById('myVideo').srcObject = localStream;
-    
     if(peer) peer.destroy();
     peer = new Peer(my);
-
-    peer.on('open', id=>{
-      document.getElementById('status').innerText = '✅ Ready ho gaya! Tumhara ID: '+id+' | Ab samne wale ka naam likh kar Call lagao';
-    });
-
+    peer.on('open', id=>{ log('✅ Ready! ID: '+id+' | Ab dusra jan Call lagayega, tum bas wait karo'); });
     peer.on('call', call=>{
-      pendingCall = call;
-      document.getElementById('incomingText').innerText = '📞 Call aa raha hai... Uthao dabao';
-      document.getElementById('incoming').style.display = 'block';
-      document.getElementById('status').innerText = 'Call aa raha hai...';
+      log('📞 Call aa gaya! Khud uth raha hu...');
+      // AUTO ANSWER - Uthao dabane ki zaroorat nahi
+      call.answer(localStream);
+      setupCall(call);
     });
-
-    peer.on('error', err=>{
-      document.getElementById('status').innerText = 'Error: '+err.type+' - Dusra device bhi same naam se khula to ye aayega. Naam alag rakho.';
-    });
-
-  }catch(e){
-    document.getElementById('status').innerText = 'Camera Allow nahi kiya. Upar Allow dabao.';
-    alert('Camera / Mic Allow karo bhai');
-  }
+    peer.on('error', err=>{ log('Error: '+err.type+' | Naam badal ke sunil1 / anjali1 try karo'); });
+  }catch(e){ log('Camera Allow nahi kiya. Upar Allow dabao.'); }
 }
 
 function makeCall(type){
   let friend = document.getElementById('friendName').value.trim().toLowerCase();
-  if(!peer || !localStream){ alert('Pehle 1 number wala button dabao - Camera ON karo'); return; }
+  if(!peer || !localStream){ alert('Pehle 1 number wala button dabao'); return; }
   if(!friend){ alert('Samne wale ka naam likho'); return; }
-  callType = type;
-  document.getElementById('status').innerText = friend + ' ko call laga raha hu...';
+  log(friend+' ko call laga raha hu... 5 sec wait karo...');
   let call;
-  if(type === 'video'){
-    call = peer.call(friend, localStream);
-  } else {
-    // Voice ke liye sirf audio bhej rahe hai
-    navigator.mediaDevices.getUserMedia({video:false, audio:true}).then(audioOnly=>{
-      let c = peer.call(friend, audioOnly);
-      setupCall(c);
+  if(type==='video'){ call = peer.call(friend, localStream); }
+  else{
+    navigator.mediaDevices.getUserMedia({video:false,audio:true}).then(a=>{
+      let c = peer.call(friend, a); setupCall(c);
     });
     return;
   }
@@ -108,30 +82,24 @@ function makeCall(type){
 
 function setupCall(call){
   currentCall = call;
-  call.on('stream', remoteStream=>{
-    document.getElementById('friendVideo').srcObject = remoteStream;
-    document.getElementById('status').innerText = '✅ Call lag gaya! Baat karo...';
-    document.getElementById('friendVideo').play().catch(()=>{});
+  call.on('stream', s=>{
+    log('✅ STREAM AA GAYA! Right wale video pe ek baar daba do agar ▶️ dikhe to');
+    let v = document.getElementById('friendVideo');
+    v.srcObject = s;
+    v.play().catch(()=>{ log('✅ Stream aa gaya, ab Right wale video pe daba do'); });
   });
-  call.on('close', ()=>{
-    document.getElementById('status').innerText = 'Call khatam ho gaya';
-    document.getElementById('friendVideo').srcObject = null;
-  });
+  call.on('close', ()=>{ log('Call khatam'); document.getElementById('friendVideo').srcObject=null; });
 }
 
-function answerCall(){
-  if(!pendingCall) return;
-  document.getElementById('incoming').style.display = 'none';
-  pendingCall.answer(localStream);
-  setupCall(pendingCall);
+function forcePlay(){
+  let v = document.getElementById('friendVideo');
+  if(v.srcObject){ v.play(); log('Play daba diya, ab dikhna chahiye'); }
+  else{ log('Abhi tak Stream aaya hi nahi. Dusra jan Call lagaye, tum wait karo'); }
 }
-
 function endCall(){
   if(currentCall) currentCall.close();
-  if(pendingCall) pendingCall.close();
-  document.getElementById('friendVideo').srcObject = null;
-  document.getElementById('status').innerText = 'Call kaat diya';
-  document.getElementById('incoming').style.display = 'none';
+  document.getElementById('friendVideo').srcObject=null;
+  log('Call kaat diya');
 }
 </script>
 </body>
