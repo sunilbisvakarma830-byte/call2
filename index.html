@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S ❤️ A - Final App v14</title>
+<title>S ❤️ A - Final App v15</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
@@ -41,6 +41,7 @@ body{background:#1a0a2e;display:flex;justify-content:center}
 #loginMsg{color:red;font-weight:bold;text-align:center;display:none}
 .flowStep{background:#fff2f7;border-left:4px solid #ff4d8d;padding:10px;border-radius:10px;margin:8px 0}
 .flowStep b{color:#8a2be2}
+.flowStep.first{background:#fff3cd;border-left:4px solid #ff9800}
 iframe{width:100%;height:62vh;border:none;background:#000}
 .welcomeBox{background:linear-gradient(180deg,#ff4d8d,#8a2be2);color:#fff;padding:16px;border-radius:14px;text-align:center}
 .welcomeBox button{background:#fff!important;color:#ff4d8d!important;text-align:center!important;font-weight:bold}
@@ -55,8 +56,8 @@ iframe{width:100%;height:62vh;border:none;background:#000}
 <div class="modal" id="profileModal"><span class="close" onclick="closeAll()">✖</span><b>Profile Badlo</b><br><br><div class="preview" id="profilePreview">S</div><br><input type="file" id="profileDpInput" accept="image/*" style="width:100%"><input id="renameInput" placeholder="Naya Naam" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ddd;margin-top:8px"><button onclick="saveProfile()" style="background:#ff4d8d;color:#fff;text-align:center;font-weight:bold">💾 Save</button></div>
 <div class="modal" id="shareModal"><span class="close" onclick="closeAll()">✖</span><b>Share Button</b><button onclick="document.getElementById('sharePhoto').click()">📷 Photo</button><button onclick="shareContact()">👤 Contact</button><button onclick="shareLiveLocation()">📍 Live Location</button><button onclick="shareCurrentLocation()">📌 Current Location</button></div>
 <div class="modal" id="addModal"><span class="close" onclick="closeAll()">✖</span><b>Add - 2nd User</b><br><br><label>User Name</label><input id="addName" placeholder="Anjali / Sunil" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ddd"><label style="display:block;margin-top:10px">Country + Phone Number</label><div style="display:flex;gap:6px;margin-top:6px"><select id="addCountry" style="padding:11px;border-radius:10px;border:1px solid #ddd;width:110px"><option>+91 India</option><option>+1 USA</option><option>+44 UK</option><option>+92 Pakistan</option></select><input id="addNumber" placeholder="Phone Number" style="flex:1;padding:11px;border-radius:10px;border:1px solid #ddd" maxlength="10" inputmode="numeric"></div><div id="addMsg" style="color:red;font-weight:bold;margin-top:8px;display:none"></div><button onclick="addUser()" style="background:#8a2be2;color:#fff;font-weight:bold;border:none;padding:13px 16px;border-radius:10px;width:100%;margin-top:12px;text-align:center">💾 Save</button><input type="file" id="addDpInput" accept="image/*" style="margin-top:8px"></div>
-<div class="modal" id="welcomeModal"><div class="welcomeBox"><div style="font-size:40px">👋</div><h2>Naye Ho? Ghabrao Mat!</h2><p style="font-size:13px;margin-top:6px">Sirf 30 Second Me Samjho</p></div><div class="flowStep"><b>1️⃣ Login:</b><br>Number dalo → OTP dalo (OTP screen pe hi dikhega)</div><div class="flowStep"><b>2️⃣ DP + Naam:</b><br>Photo + Naam dalo → Save</div><div class="flowStep"><b>3️⃣ Dusre Ko Add Karo:</b><br>⊕ Add dabao → Dusre ka Naam + Number dalo → Save</div><div class="flowStep"><b>4️⃣ Call Karo:</b><br>Uski Chat kholo → Upar 📞 ya 📹 dabao → Bas! Seedha Call me pahuch jaoge. Koi App download nahi karna, koi naam dobara nahi likhna.</div><div class="flowStep"><b>💡 Tip:</b><br>Earphone pehle lagao, phir Call dabao. Awaj saaf aayega. Screen ON rakho.</div><button onclick="closeWelcome()" style="background:#ff4d8d;color:#fff;text-align:center;font-weight:bold">✅ Chalo Shuru Karte Hai</button><button onclick="closeWelcome()" style="text-align:center">Baad Me Dekhunga</button></div>
-<div class="modal" id="howToModal"><span class="close" onclick="closeAll()">✖</span><h3 style="text-align:center">❓ How To Use - Step By Step</h3><p style="font-size:12px;color:#666;text-align:center">Isko ek baar padh lo, phir kabhi atakoge nahi</p><div class="flowStep"><b>Step 1 - Login:</b><br>Apna 10 digit Mobile Number dalo → Generate OTP dabao → Jo OTP screen pe dikhe wo dalo → Confirm karo</div><div class="flowStep"><b>Step 2 - DP + Naam:</b><br>Apni Photo choose karo → Apna Naam likho → Save dabao</div><div class="flowStep"><b>Step 3 - Dusre ko Add karo:</b><br>Home pe <b>⊕ Add</b> dabao → Dusre ka Naam + Number dalo → Save dabao.</div><div class="flowStep"><b>Step 4 - Chat karo:</b><br>Uski DP pe click karo → Chat khulega → Text, Photo, Voice, Location bhej sakte ho</div><div class="flowStep"><b>Step 5 - Call karo:</b><br>Chat ke upar <b>📞 Voice</b> ya <b>📹 Video</b> dabao → Room khulega → Dusre ko bhi same chat se Call dabana hai. Dono ek hi Private Room me aa jayenge. Beech me koi App / Naam nahi mangega.</div><div class="flowStep"><b>Step 6 - Awaj Saaf ke liye:</b><br>1. Earphone pehle lagao, phir Call dabao<br>2. Noise Suppression pehle se OFF hai<br>3. Call ke time Screen ON rakho</div><div class="flowStep"><b>Step 7 - Privacy:</b><br>Har jodi ka alag Room banta hai - Tumhare Number se. Dusre log tumhari call me nahi ghus sakte.</div><button onclick="closeAll()" style="background:#ff4d8d;color:#fff;text-align:center;font-weight:bold">✅ Samajh Gaya - Band Karo</button></div>
+<div class="modal" id="welcomeModal"><div class="welcomeBox"><div style="font-size:40px">👋</div><h2>Naye Ho? Ghabrao Mat!</h2><p style="font-size:13px;margin-top:6px">Sirf 30 Second Me Samjho</p></div><div class="flowStep first"><b>🎧 STEP 0 - SABSE PEHLE EARPHONE LAGAO:</b><br>Call dabane se PEHLE Earphone laga lo. Beech me lagayoge to awaj nahi aayega. Earphone ka mic check kar lo.</div><div class="flowStep"><b>1️⃣ Login:</b><br>Number dalo → OTP dalo (OTP screen pe hi dikhega)</div><div class="flowStep"><b>2️⃣ DP + Naam:</b><br>Photo + Naam dalo → Save</div><div class="flowStep"><b>3️⃣ Dusre Ko Add Karo:</b><br>⊕ Add dabao → Dusre ka Naam + Number dalo → Save</div><div class="flowStep"><b>4️⃣ Call Karo:</b><br>Uski Chat kholo → Upar 📞 ya 📹 dabao → Bas! Seedha Call me pahuch jaoge. Koi App download nahi karna, koi naam dobara nahi likhna.</div><button onclick="closeWelcome()" style="background:#ff4d8d;color:#fff;text-align:center;font-weight:bold">✅ Chalo Shuru Karte Hai</button><button onclick="closeWelcome()" style="text-align:center">Baad Me Dekhunga</button></div>
+<div class="modal" id="howToModal"><span class="close" onclick="closeAll()">✖</span><h3 style="text-align:center">❓ How To Use - Step By Step</h3><p style="font-size:12px;color:#666;text-align:center">Isko ek baar padh lo, phir kabhi atakoge nahi</p><div class="flowStep first"><b>🎧 STEP 0 - SABSE PEHLE EARPHONE LAGAO:</b><br>Call dabane se PEHLE Earphone laga lo. Beech me lagayoge to awaj nahi aayega. Earphone ka mic check kar lo. Bina earphone ke bhi chalega, par earphone me awaj sabse saaf aata hai. Screen ON rakho, nahi to call katega.</div><div class="flowStep"><b>Step 1 - Login:</b><br>Apna 10 digit Mobile Number dalo → Generate OTP dabao → Jo OTP screen pe dikhe wo dalo → Confirm karo</div><div class="flowStep"><b>Step 2 - DP + Naam:</b><br>Apni Photo choose karo → Apna Naam likho → Save dabao</div><div class="flowStep"><b>Step 3 - Dusre ko Add karo:</b><br>Home pe <b>⊕ Add</b> dabao → Dusre ka Naam + Number dalo → Save dabao.</div><div class="flowStep"><b>Step 4 - Chat karo:</b><br>Uski DP pe click karo → Chat khulega → Text, Photo, Voice, Location bhej sakte ho</div><div class="flowStep"><b>Step 5 - Call karo:</b><br>Chat ke upar <b>📞 Voice</b> ya <b>📹 Video</b> dabao → Room khulega → Dusre ko bhi same chat se Call dabana hai. Dono ek hi Private Room me aa jayenge. Beech me koi App / Naam nahi mangega. Agar Laptop me pehli baar Join in browser puche to ek baar Join in browser dabao, uske baad seedha ghusega.</div><div class="flowStep"><b>Step 6 - Awaj Saaf ke liye:</b><br>1. Noise Suppression pehle se OFF hai<br>2. Call ke time Screen ON rakho</div><div class="flowStep"><b>Step 7 - Privacy:</b><br>Har jodi ka alag Room banta hai - Tumhare Number se. Dusre log tumhari call me nahi ghus sakte.</div><button onclick="closeAll()" style="background:#ff4d8d;color:#fff;text-align:center;font-weight:bold">✅ Samajh Gaya - Band Karo</button></div>
 <div class="popup" id="dpPopup"><div class="top" onclick="closeAll()">← Back</div><div style="text-align:center;font-size:22px;font-weight:bold" id="dpFullName">Sunil</div><p style="text-align:center" id="dpFullNumber"></p><img id="dpFullImg" src=""></div>
 <div class="callBox" id="callBox"><div style="padding:12px;display:flex;justify-content:space-between;align-items:center"><span onclick="minimizeCall()" style="cursor:pointer">← Back</span><span id="callTitle">Video Call</span><span id="callRoomLabel" style="font-size:11px;color:#ffcc00"></span></div><div id="jitsiWrap" style="flex:1"><iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe></div><div style="text-align:center;padding:8px;font-size:12px;color:#ffcc00">Private Room - Sirf tum dono, koi teesra nahi aa sakta<br>Earphone pehle lagao, phir Call me raho. Screen ON rakho.</div><div class="callTools"><button onclick="rejoinCall()" style="background:#00b4d8;color:#fff">🔄 Dobara Join</button><button onclick="endCall()" style="background:red;color:#fff">📞 End</button></div></div>
 </div>
@@ -152,11 +153,17 @@ async function toggleVoice(){let btn=document.getElementById('voiceBtn'); if(!me
 async function keepScreenOn(){ try{ if('wakeLock' in navigator){ wakeLock = await navigator.wakeLock.request('screen'); } }catch(e){} }
 function buildJitsiUrl(type){
   let room = getPairRoom();
-  let url = 'https://meet.jit.si/'+encodeURIComponent(room)+'#userInfo.displayName="'+encodeURIComponent(myName)+'"';
+  // Laptop + Mobile dono ke liye - ? me bhi config + # me bhi config, taaki koi bhi browser skip kare
+  let url = 'https://meet.jit.si/'+encodeURIComponent(room)+'?config.prejoinPageEnabled=false&config.disableDeepLinking=true';
+  url += '#userInfo.displayName="'+encodeURIComponent(myName)+'"';
   url += '&config.startWithAudioMuted=false&config.disableNoiseSuppression=true&config.enableNoisyMicDetection=false';
   url += '&config.prejoinPageEnabled=false&config.disableDeepLinking=true&config.requireDisplayName=false';
   url += '&config.startWithVideoMuted=' + (type==='video' ? 'false' : 'true');
   return url;
+}
+function resetJitsiFrame(){
+  let wrap = document.getElementById('jitsiWrap');
+  wrap.innerHTML = '<iframe id="jitsiFrame" allow="camera; microphone; fullscreen; display-capture; autoplay"></iframe>';
 }
 function startCall(type){
   if(!currentUser){ alert('Pehle kisi user ka Chat kholo'); return; }
@@ -165,13 +172,19 @@ function startCall(type){
   document.getElementById('callBox').classList.add('show');
   document.getElementById('callTitle').innerText = (type==='video'?'Video Call - ':'Audio Call - ') + currentUser.name;
   document.getElementById('callRoomLabel').innerText = 'Room: ' + getPairRoom();
+  resetJitsiFrame();
   document.getElementById('jitsiFrame').src = buildJitsiUrl(type);
   document.getElementById('callLogsList').innerHTML = 'Last Call: ' + currentUser.name + ' - ' + fmtTime(Date.now()) + ' (' + type + ')';
   updateBgBar();
 }
-function rejoinCall(){ document.getElementById('jitsiFrame').src = buildJitsiUrl(currentCallType); }
+function rejoinCall(){ resetJitsiFrame(); document.getElementById('jitsiFrame').src = buildJitsiUrl(currentCallType); }
 function minimizeCall(){ document.getElementById('callBox').classList.remove('show'); updateBgBar(); }
-function endCall(){ document.getElementById('jitsiFrame').src='about:blank'; document.getElementById('callBox').classList.remove('show'); updateBgBar(); }
+function endCall(){
+  // Jitsi ka add wala page na dikhe, isliye iframe hi delete kar do
+  resetJitsiFrame();
+  document.getElementById('callBox').classList.remove('show');
+  updateBgBar();
+}
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ keepScreenOn(); } });
 </script>
 </body>
